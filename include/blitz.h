@@ -1,11 +1,15 @@
-// Original Blitz project was created by Ciupaga
+// Original Blitz project was created by Ciupaga u.u
 // Copyright(C) 2026
 
+#include <stdint.h>
 #include <stdlib.h>
 #include <wchar.h>
 
 #ifndef BLITZ_H
 #define BLITZ_H
+
+// Blitz version
+#define BLITZ_PUSH 2
 
 // Define keyword alternatives to some operators
 #define not !
@@ -45,8 +49,12 @@
 #define float64 float64_t
 #define float128 __float128
 
-// Define short names for chars and wide chars
+// Define short names for diffrent chars
 #define uchar unsigned char
+#define char16 char16_t
+#define char32 char32_t
+
+// Define short names large (wide) chars
 #define lchar wchar_t
 #define ulchar unsigned wchar_t
 
@@ -105,7 +113,7 @@
 
 /*
  * The function uses srand() and setlocale() with the default setting.
- * It allows the user to use and convert long character variables without any
+ * It allows the user to use and convert large character variables without any
  * encoding issues. It also enables functions that generate random numbers, as
  * without this function they wouldn't function. It should only be used once.
  */
@@ -145,8 +153,8 @@ void *mset(void *ptr, int value, size count);
 void *mcpy(void *dest, const void *src, size n);
 
 /*
- * @param dest Long pointer to modify with the source value; Musn't be nil!
- * @param src Long-sized value that should be used; Musn't be nil!
+ * @param dest Large pointer to modify with the source value; Musn't be nil!
+ * @param src Large-sized value that should be used; Musn't be nil!
  * @param n Defines how much memory should be copied from one pointer to another
  *
  * @return Pointer, which is given as the first parameter
@@ -168,8 +176,8 @@ void *lmcpy(lchar *dest, const lchar *src, size n);
 int cscmp(const char *csA, const char *csB);
 
 /*
- * @param lcsA First long string used for comparing; Musn't be nil!
- * @param lcsB Second long string used for comparing; Musn't be nil!
+ * @param lcsA First large string used for comparing; Musn't be nil!
+ * @param lcsB Second large string used for comparing; Musn't be nil!
  *
  * @return 0 when identical; != 0 when diffrent
  *
@@ -189,9 +197,9 @@ int lcscmp(const lchar *lcsA, const lchar *lcsB);
 size cslen(const char *cs);
 
 /*
- * @param lcs Long string, to check its length; Musn't be nil!
+ * @param lcs Large string, to check its length; Musn't be nil!
  *
- * @return Long string's length in characters
+ * @return Large string's length in characters
  *
  * The function is an alternative version of the default C function
  * named wcslen() and it returns the same thing.
@@ -219,7 +227,7 @@ void clean(void *ptr);
 int print(const char *format, ...);
 
 /*
- * @param format Long string, which'll be printed with other variables; Musn't be nil!
+ * @param format Large string, which'll be printed with other variables; Musn't be nil!
  * @param ... Variables, which are earlier defined in the format
  *
  * @return Printed characters amount
@@ -242,7 +250,7 @@ int lprint(const lchar *format, ...);
 int error(const char *format, ...);
 
 /*
- * @param format Long string, which'll be printed with other variables; Musn't be nil!
+ * @param format Large string, which'll be printed with other variables; Musn't be nil!
  * @param ... Variables, which are earlier defined in the format
  *
  * @return Printed characters amount
@@ -276,21 +284,21 @@ int scan(const char *format, ...);
 int lscan(const lchar *format, ...);
 
 /*
- * @param str String, that'll be converted to long characters; Musn't be nil!
+ * @param str String, that'll be converted to large characters; Musn't be nil!
  *
- * @return Long string, which contains the original string; nil on error
+ * @return Large string, which contains the original string; nil on error
  *
- * The function converts given string into a long character string. It uses several
+ * The function converts given string into a large character string. It uses several
  * build-in C functions. It won't function if init() function wasn't used before it!
  */
 lchar *cstolcs(const char *str);
 
 /*
- * @param lstr Long string, that'll be converted to normal characters; Musn't be nil!
+ * @param lstr Large string, that'll be converted to normal characters; Musn't be nil!
  *
- * @return String, which contains the original long string; nil on error
+ * @return String, which contains the original large string; nil on error
  *
- * The function converts given long string into a normal character string. It uses several
+ * The function converts given large string into a normal character string. It uses several
  * build-in C functions. It won't function if init() function wasn't used before it!
  */
 char *lcstocs(const lchar *lstr);
@@ -307,12 +315,12 @@ char *lcstocs(const lchar *lstr);
 char *csmerge(const char *str1, const char *str2);
 
 /*
- * @param str1 First long string to be used; Musn't be nil!
- * @param str2 Second long string to be used; Musn't be nil!
+ * @param str1 First large string to be used; Musn't be nil!
+ * @param str2 Second large string to be used; Musn't be nil!
  *
- * @return Long string, which contains two merged long strings; nil on error
+ * @return Large string, which contains two merged large strings; nil on error
  *
- * The function joins two long strings into one and returns it. To do so it uses
+ * The function joins two large strings into one and returns it. To do so it uses
  * several build-in C functions.
  */
 lchar *lcsmerge(const lchar *str1, const lchar *str2);

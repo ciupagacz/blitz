@@ -6,13 +6,17 @@
 It makes stuff like declaring variables, using default functions, managing memory, strings and random numbers much easier and faster. <br>
 It was mostly made for personal use, but I'll try to implement as much stuff to it as possible in the nearby future. <br>
 Blitz doesn't have stable and unstable branches; instead it uses push system, so that the every change made to the code is applied automatically.
-Don't worry though, I'm not planning to modify syntax in a nerby future. <br>
+Don't worry though, I'm not planning to modify syntax in the nerby future. <br>
 You can learn more about blitz on the wiki page, which'll be available soon enough.
+
+### Newest push
+Only minor changes, I added shorter names for *char16_t* and *char32_t* and changed long chars into large chars (I like the name more and it's much more precise (8bit vs 32bit)). <br>
+Oh, and for now on you can check your blitz version using *BLITZ_PUSH* value.
 
 ### Current branch version
 
-> Newest push: **p1,0**<br>
-> Last updated: **19-11-2026**
+> Newest push: **p2,0**<br>
+> Last updated: **22-11-2026**
 
 ### Project's license
 

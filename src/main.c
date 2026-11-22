@@ -1,6 +1,5 @@
 // Original Blitz project was created by Ciupaga
 // Copyright(C) 2026
-
 #include "../include/blitz.h"
 
 #include <locale.h>
@@ -157,7 +156,7 @@ lchar *cstolcs(const char *str) {
 		return nil;
 	}
 
-	// Return converted long string
+	// Return converted large string
 	return output;
 }
 
@@ -168,7 +167,7 @@ char *lcstocs(const lchar *lstr) {
 	mbstate_t state = { 0 };
 	const lchar *src = lstr;
 
-	// Check if long string has proper length
+	// Check if large string has proper length
 	size len = wcsrtombs(nil, &src, 0, &state);
 	if(len == (size) - 1) return nil;
 
@@ -207,15 +206,15 @@ char *csmerge(const char *str1, const char *str2) {
 lchar *lcsmerge(const lchar *str1, const lchar *str2) {
 	if(not str1 or not str2) return nil;
 
-	// Check if long strings aren't taking too much memory
+	// Check if large strings aren't taking too much memory
 	if(wcslen(str1) > (size) - 1 - wcslen(str2) - 1) return nil;
 
-	// Create and try to allocate the return long string
+	// Create and try to allocate the return large string
 	lchar *merged =
 		malloc((wcslen(str1) + wcslen(str2) + 1) * sizeof *merged);
 	if(not merged) return nil;
 
-	// Merge two long strings into the return one
+	// Merge two large strings into the return one
 	wmemcpy(merged, str1, wcslen(str1));
 	wmemcpy(merged + wcslen(str1), str2, wcslen(str2) + 1);
 
