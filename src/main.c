@@ -1,5 +1,6 @@
 // Original Blitz project was created by Ciupaga
 // Copyright(C) 2026
+
 #include "../include/blitz.h"
 
 #include <locale.h>
@@ -14,8 +15,10 @@ void init() {
 	srand((unsigned)time(NULL));
 }
 
-// Return fflush() return value
-int refresh() { return fflush(stdout); }
+int refresh() {
+	// Return fflush() return value
+	return fflush(stdout);
+}
 
 void *mset(void *ptr, int value, size count) {
 	// Return memset() return value
@@ -42,13 +45,40 @@ int lcscmp(const lchar *lcsA, const lchar *lcsB) {
 	return wcscmp(lcsA, lcsB);
 }
 
-// Return strlen() return value
-size cslen(const char *cs) { return strlen(cs); }
-// Return wcslen() return value
-size lcslen(const lchar *lcs) { return wcslen(lcs); }
+char *cscpy(char *dest, const char *src) {
+	// Return strcpy() return value
+	return strcpy(dest, src);
+}
 
-// Remove pointer if it exists
-void clean(void *ptr) { if(ptr) free(ptr); }
+char *csncpy(char *dest, const char *src, size n) {
+	// Return strncpy() return value
+	return strncpy(dest, src, n);
+}
+
+lchar *lcscpy(lchar *dest, const lchar *src) {
+	// Return wcscpy() return value
+	return wcscpy(dest, src);
+}
+
+lchar *lcsncpy(lchar *dest, const lchar *src, size n) {
+	// Return wcsncpy() return value
+	return wcsncpy(dest, src, n);
+}
+
+size cslen(const char *cs) {
+	// Return strlen() return value
+	return strlen(cs);
+}
+
+size lcslen(const lchar *lcs) {
+	// Return wcslen() return value
+	return wcslen(lcs);
+}
+
+void clean(void *ptr) {
+	// Remove pointer if it exists
+	if(ptr) free(ptr);
+}
 
 int print(const char *format, ...) {
 	// Create and load argument list

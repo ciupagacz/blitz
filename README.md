@@ -9,14 +9,14 @@ Blitz doesn't have stable and unstable branches; instead it uses push system, so
 Don't worry though, I'm not planning to modify syntax in the nerby future. <br>
 You can learn more about blitz on the wiki page, which'll be available soon enough.
 
-### Newest push
-Only minor changes, I added shorter names for *char16_t* and *char32_t* and changed long chars into large chars (I like the name more and it's much more precise (8bit vs 32bit)). <br>
-Oh, and for now on you can check your blitz version using *BLITZ_PUSH* value.
+### About the newest push
+
+I added 4 redefinitions of the default C functions: *strcpy()* to **cscpy()**, *strncpy()* to **csncpy()**, *wcscpy()* to **lcscpy()** and *wcsncpy()* to **lcsncpy()**.
 
 ### Current branch version
 
-> Newest push: **p2,0**<br>
-> Last updated: **22-11-2026**
+> Newest push: **p3,0**<br>
+> Last updated: **26-11-2026**
 
 ### Project's license
 

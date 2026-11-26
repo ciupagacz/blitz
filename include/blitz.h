@@ -9,7 +9,7 @@
 #define BLITZ_H
 
 // Blitz version
-#define BLITZ_PUSH 2
+#define BLITZ_PUSH 3
 
 // Define keyword alternatives to some operators
 #define not !
@@ -185,6 +185,52 @@ int cscmp(const char *csA, const char *csB);
  * named wcscmp() and it returns the same thing.
  */
 int lcscmp(const lchar *lcsA, const lchar *lcsB);
+
+/*
+ * @param dest String, to which the src should be copied; Musn't be nil!
+ * @param src String, which should be used for copying; Musn't be nil!
+ *
+ * @return Pointer to the destination array
+ *
+ * The function is an alternative version of the default C function
+ * named strcpy() and it returns the same thing.
+ */
+char *cscpy(char *dest, const char *src);
+
+/*
+ * @param dest String, to which the src should be copied; Musn't be nil!
+ * @param src String, which should be used for copying; Musn't be nil!
+ * @param n Defines the maximal amount of copied chars
+ *
+ * @return Pointer to the destination array
+ *
+ * The function is an alternative version of the default C function
+ * named strncpy() and it returns the same thing.
+ */
+char *csncpy(char *dest, const char *src, size n);
+
+/*
+ * @param dest Large string, to which the src should be copied; Musn't be nil!
+ * @param src Large string, which should be used for copying; Musn't be nil!
+ *
+ * @return Large pointer to the destination array
+ *
+ * The function is an alternative version of the default C function
+ * named wcscpy() and it returns the same thing.
+ */
+lchar *lcscpy(lchar *dest, const lchar *src);
+
+/*
+ * @param dest Large string, to which the src should be copied; Musn't be nil!
+ * @param src Large string, which should be used for copying; Musn't be nil!
+ * @param n Defines the maximal amount of copied large chars
+ *
+ * @return Large pointer to the destination array
+ *
+ * The function is an alternative version of the default C function
+ * named wcsncpy() and it returns the same thing.
+ */
+lchar *lcsncpy(lchar *dest, const lchar *src, size n);
 
 /*
  * @param cs String, to check its length; Musn't be nil!
